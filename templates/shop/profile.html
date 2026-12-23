@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Hi, {{ user.username }}</h1>
+    <div class="stat-grid">
+      <div class="card stat"><span>{{ order_count }}</span><p>Orders</p></div>
+      <div class="card stat"><span>{{ review_count }}</span><p>Reviews</p></div>
+      <div class="card stat"><span>{{ user.date_joined|date:"Y" }}</span><p>Member since</p></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Recent orders</h2>
+      <a class="link" href="{% url 'shop:order_list' %}">See all</a>
+    </div>
+    {% for order in recent_orders %}
+      <a class="card order-row" href="{% url 'shop:order_detail' order.id %}">
+        <div><strong>Order #{{ order.id }}</strong><span class="muted small">{{ order.created_at|date:"M d, Y" }}</span></div>
+        <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+        <div>¥{{ order.total_price }}</div>
+      </a>
+    {% empty %}
+      <p class="muted">You have not ordered yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

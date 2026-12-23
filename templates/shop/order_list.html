@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">My orders</h1>
+    {% for order in orders %}
+      <a class="card order-row" href="{% url 'shop:order_detail' order.id %}">
+        <div>
+          <strong>Order #{{ order.id }}</strong>
+          <span class="muted small">{{ order.created_at|date:"M d, Y H:i" }}</span>
+        </div>
+        <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+        <div>¥{{ order.total_price }}</div>
+      </a>
+    {% empty %}
+      <div class="empty">
+        <h3>No orders yet</h3>
+        <a class="btn" href="{% url 'shop:product_list' %}">Start an order</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

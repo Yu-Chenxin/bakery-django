@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Sweet Crumb Bakery{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="{% url 'shop:home' %}">Sweet<span>Crumb</span></a>
+    <nav class="nav">
+      <a href="{% url 'shop:product_list' %}">Menu</a>
+      <a href="{% url 'shop:contact' %}">Contact</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'shop:order_list' %}">My Orders</a>
+        <a href="{% url 'shop:profile' %}">{{ user.username }}</a>
+        <form action="{% url 'logout' %}" method="post" class="inline-form">
+          {% csrf_token %}
+          <button class="link-btn" type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a class="btn btn-sm" href="{% url 'shop:register' %}">Sign up</a>
+      {% endif %}
+      <a class="cart-link" href="{% url 'shop:cart_detail' %}">Cart <span id="cart-badge" class="badge">{{ cart_count }}</span></a>
+    </nav>
+  </div>
+</header>
+
+{% if messages %}
+  <div class="container">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>Sweet Crumb Bakery</strong>
+      <p class="muted">Freshly baked every morning. Pickup only.</p>
+    </div>
+    <div class="muted small">
+      <p>Open daily 8:00 - 20:00</p>
+      <p>+86 138 0000 0000</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Menu - Sweet Crumb Bakery{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1 class="section-title">Our menu</h1>
+      <p class="muted">{{ products|length }} item{{ products|length|pluralize }}</p>
+    </div>
+
+    <form class="search-bar" method="get" action="{% url 'shop:product_list' %}">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search bread, cakes, cookies...">
+      {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <div class="chip-row">
+      <a class="chip {% if not active_category %}active{% endif %}" href="{% url 'shop:product_list' %}">All</a>
+      {% for category in categories %}
+        <a class="chip {% if active_category == category.slug %}active{% endif %}"
+           href="{% url 'shop:product_list' %}?category={{ category.slug }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+        {% include 'shop/_product_card.html' %}
+      {% empty %}
+        <div class="empty">
+          <h3>Nothing found</h3>
+          <p>Try a different keyword, or browse everything we bake.</p>
+          <a class="btn" href="{% url 'shop:product_list' %}">Show all products</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

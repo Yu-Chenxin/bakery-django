@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h1 class="section-title">Create an account</h1>
+    <form class="form card" method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="muted small">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-block" type="submit">Sign up</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

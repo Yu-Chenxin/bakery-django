@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - Sweet Crumb Bakery{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-media">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <span class="placeholder big">{{ product.name|slice:":1" }}</span>
+      {% endif %}
+    </div>
+    <div>
+      <p class="product-cat">{{ product.category.name }}</p>
+      <h1>{{ product.name }}</h1>
+      <p class="rating-line">
+        {% if avg_rating %}
+          <span class="stars">★</span> {{ avg_rating|floatformat:1 }} · {{ reviews|length }} review{{ reviews|length|pluralize }}
+        {% else %}
+          No reviews yet
+        {% endif %}
+      </p>
+      <p class="price big">¥{{ product.price }}</p>
+      <p>{{ product.description|linebreaks }}</p>
+      <p class="stock {% if product.stock == 0 %}out{% endif %}">
+        {% if product.stock == 0 %}Sold out{% else %}In stock: {{ product.stock }}{% endif %}
+      </p>
+
+      {% if product.stock > 0 %}
+        <div class="buy-row">
+          <input id="qty-{{ product.id }}" class="qty-input" type="number" value="1" min="1" max="{{ product.stock }}">
+          <button class="btn add-to-cart"
+                  data-product-id="{{ product.id }}"
+                  data-add-url="{% url 'shop:cart_add' %}">Add to cart</button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Reviews</h2>
+    {% for review in reviews %}
+      <div class="card review">
+        <div class="review-head">
+          <strong>{{ review.user.username }}</strong>
+          <span class="stars">{% for _ in "12345"|make_list %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+        </div>
+        <p>{{ review.comment }}</p>
+        <small class="muted">{{ review.created_at|date:"M d, Y" }}</small>
+      </div>
+    {% empty %}
+      <p class="muted">Be the first to review this bake.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <form class="form card" method="post" action="{% url 'shop:add_review' product.slug %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Rating</label>
+          {{ review_form.rating }}
+        </div>
+        <div class="form-group">
+          <label>Comment</label>
+          {{ review_form.comment }}
+        </div>
+        <button class="btn" type="submit">Post review</button>
+      </form>
+    {% else %}
+      <p><a class="link" href="{% url 'login' %}">Log in</a> to leave a review.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

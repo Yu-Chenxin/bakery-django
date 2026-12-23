@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sweet Crumb Bakery - Fresh Bakes Daily{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Handmade in small batches</p>
+      <h1>Freshly baked,<br>just for you.</h1>
+      <p class="lead">Order bread, cakes and pastries online, then pick them up warm from our oven. No queues, no waste.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{% url 'shop:product_list' %}">Browse the menu</a>
+        <a class="btn btn-ghost" href="{% url 'shop:contact' %}">Order a custom cake</a>
+      </div>
+      <ul class="hero-points">
+        <li>Baked every morning</li>
+        <li>Ready in 2 hours</li>
+        <li>No preservatives</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        {% comment %} <span class="hero-emoji">🥐</span> {% endcomment %}
+        {% comment %} <p class="muted">Today's bake</p> {% endcomment %}
+        {% comment %} <strong>Butter croissant</strong> {% endcomment %}
+        <img class="hero-photo" src="{% static 'img/hero-bake.jpg' %}" alt="Freshly baked croissants on a tray">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Shop by category</h2>
+    <div class="chip-row">
+      {% for category in categories %}
+        <a class="chip" href="{% url 'shop:product_list' %}?category={{ category.slug }}">{{ category.name }}</a>
+      {% empty %}
+        <p class="muted">Add categories in the admin panel.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">This week's favourites</h2>
+      <a class="link" href="{% url 'shop:product_list' %}">See all</a>
+    </div>
+    <div class="product-grid">
+      {% for product in featured %}
+        {% include 'shop/_product_card.html' %}
+      {% empty %}
+        <p class="muted">No featured products yet. Open the admin panel and mark a few.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">How it works</h2>
+    <div class="step-grid">
+      <div class="card step"><span>1</span><h3>Pick your bakes</h3><p>Browse the menu and add items to your cart.</p></div>
+      <div class="card step"><span>2</span><h3>Place an order</h3><p>Tell us your pickup time and phone number.</p></div>
+      <div class="card step"><span>3</span><h3>Pick up warm</h3><p>We bake to order and call you when it is ready.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

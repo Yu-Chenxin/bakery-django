@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Your cart</h1>
+    {% if items %}
+      <div class="cart-list">
+        {% for item in items %}
+          <div class="cart-row">
+            <div class="cart-media">
+              {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="">
+              {% else %}
+                <span class="placeholder">{{ item.product.name|slice:":1" }}</span>
+              {% endif %}
+            </div>
+            <div class="cart-name">
+              <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+              <span class="muted small">¥{{ item.product.price }} each</span>
+            </div>
+            <form class="qty-form" method="post" action="{% url 'shop:cart_update' %}">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ item.product.id }}">
+              <button type="button" class="qty-btn" data-step="-1">-</button>
+              <input class="qty-input" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}">
+              <button type="button" class="qty-btn" data-step="1">+</button>
+              <button class="link-btn" type="submit">Update</button>
+            </form>
+            <div class="cart-subtotal">¥{{ item.subtotal }}</div>
+            <form method="post" action="{% url 'shop:cart_remove' %}">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ item.product.id }}">
+              <button class="link-btn danger" type="submit">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong>¥{{ total }}</strong>
+      </div>
+      <div class="cart-actions">
+        <a class="btn btn-ghost" href="{% url 'shop:product_list' %}">Keep shopping</a>
+        <a class="btn" href="{% url 'shop:checkout' %}">Checkout</a>
+      </div>
+    {% else %}
+      <div class="empty">
+        <h3>Your cart is empty</h3>
+        <p>Let's fix that.</p>
+        <a class="btn" href="{% url 'shop:product_list' %}">Browse the menu</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

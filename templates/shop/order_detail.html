@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <p><a class="link" href="{% url 'shop:order_list' %}">Back to my orders</a></p>
+    <h1 class="section-title">Order #{{ order.id }}</h1>
+    <p class="muted">Placed on {{ order.created_at|date:"M d, Y H:i" }}</p>
+    <p><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></p>
+
+    <table class="table card">
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+      </thead>
+      <tbody>
+        {% for item in order.items.all %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>¥{{ item.price }}</td>
+            <td>¥{{ item.subtotal }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-total"><span>Total</span><strong>¥{{ order.total_price }}</strong></div>
+    {% if order.note %}
+      <div class="card note"><strong>Your note</strong><p>{{ order.note }}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

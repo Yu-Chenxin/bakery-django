@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Contact us{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container checkout-grid">
+    <div>
+      <h1 class="section-title">Talk to the baker</h1>
+      <p class="muted">Custom cakes, bulk orders, allergies - write to us and we will reply within one working day.</p>
+      <form class="form card" method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+    <aside class="card">
+      <h2>Visit the shop</h2>
+      <p>No. 88 Bakery Lane<br>Wucheng District, Jinhua</p>
+      <p>Open daily 8:00 - 20:00<br>+86 138 0000 0000</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
